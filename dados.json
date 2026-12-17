@@ -4,7 +4,7 @@
         "descricao": "Site pessoal desenvolvido para centralizar meus projetos práticos, minha trajetória acadêmica e minha evolução na engenharia de software.",
         "imagem": "assets/img/projeto-portfolio.png",
         "tecnologias": ["HTML5", "CSS3", "JavaScript"],
-        "codigo": "https://github.com/tinocojoao",
-        "demo": "#"
+        "codigo": "https://github.com/tinocojoao/Portfolio",
+        "demo": "https://tinocojoao.github.io/Portfolio/"
     }
 ]
