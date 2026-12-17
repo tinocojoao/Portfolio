@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/media-queries.css">
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo">JoãoTinoco</a>
+        <button type="button" aria-label="Abrir menu" id="botao"><img src="assets/icons/interface/menu.svg" alt=""></button>
+
+        <nav id="navegacao">
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#sobre-mim">Sobre</a>
+            <a href="#projetos-recentes">Projetos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+    <main>
+        <section class="home" id="home">
+            
+            <!-- Container vazio preenchido dinamicamente pelo JS com colunas de código que trabalham em conjunto com o CSS do fundo animado -->
+            <div class="fundo-animado" id="fundoAnimado" aria-hidden="true"></div>
+
+            <div class="hero-texto">
+                <h1 class="cargo"> Desenvolvedor Full Stack </h1> 
+
+                <p id="introducao">
+                    Desenvolvo sistemas web de ponta a ponta, conectando interfaces limpas a um back-end em Java com regras de negócio consistentes. 
+                </p>
+            </div>
+
+            <div class="acoes">
+                <a href="#projetos-recentes" id="acaoProjeto"><img src="assets/icons/interface/code-xml.svg">Projetos</a>
+                <a href="#contato" id="acaoContato"><img src="assets/icons/interface/mail.svg">Me contate</a>
+            </div>
+
+            <div class="estatisticas">
+                <article class="card">
+                    <img src="assets/icons/interface/square_code.svg" alt="">
+
+                    <div class="legenda">
+
+                        <!-- Valor calculado dinamicamente pelo JS com base na data de início nos estudos -->
+                        <p class="quantidade" id="tempoCodando">8</p>
+                        <p>Meses Codando</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="assets/icons/interface/code.svg" alt="">
+
+                    <div class="legenda">
+
+                        <!-- Contagem preenchida dinamicamente pelo JS conforme a quantidade de itens no arquivo dados.json -->
+                        <p class="quantidade" id="totalProjetos">0</p>
+                        <p>Projetos Concluídos</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="tecnologias" id="skills">
+            <p class="subtitulo-tecnologias">Stack &amp; Ferramentas</p>
+
+            <div class="carrossel-tecnologias">
+                <ul class="lista-tecnologias">
+                    <li class="card-tecnologia">
+                        <img src="assets/icons/tecnologias/html5.svg" alt="HTML5">
+                        <span>HTML5</span>
+                    </li>
+                    <li class="card-tecnologia">
+                        <img src="assets/icons/tecnologias/css3.svg" alt="CSS3">
+                        <span>CSS3</span>
+                    </li>
+                    <li class="card-tecnologia">
+                        <img src="assets/icons/tecnologias/javascript.svg" alt="JavaScript">
+                        <span>JavaScript</span>
+                    </li>
+                    <li class="card-tecnologia">
+                        <img src="assets/icons/tecnologias/java.svg" alt="Java">
+                        <span>Java</span>
+                    </li>
+
+                    <!-- Cópias para o loop infinito no mobile -->
+                    <li class="card-tecnologia duplicado" aria-hidden="true">
+                        <img src="assets/icons/tecnologias/html5.svg" alt="">
+                        <span>HTML5</span>
+                    </li>
+
+                    <li class="card-tecnologia duplicado" aria-hidden="true">
+                        <img src="assets/icons/tecnologias/css3.svg" alt="">
+                        <span>CSS3</span>
+                    </li>
+
+                    <li class="card-tecnologia duplicado" aria-hidden="true">
+                        <img src="assets/icons/tecnologias/javascript.svg" alt="">
+                        <span>JavaScript</span>
+                    </li>
+
+                    <li class="card-tecnologia duplicado" aria-hidden="true">
+                        <img src="assets/icons/tecnologias/java.svg" alt="">
+                        <span>Java</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sobre-mim" id="sobre-mim">
+            <div class="titulo-secao">
+                <span>Trajetória</span>
+                <h2>Sobre mim</h2>
+            </div>
+
+            <div class="container-sobre">
+                <article>
+                    <h3> <span><img src="assets/icons/interface/user.svg"></span> Quem sou?</h3>
+                    <p>
+                        Sou João Pedro Tinoco Morais, estudante de Engenharia de Software (previsão de conclusão em 2028) com foco em desenvolvimento Full Stack.
+                    </p>
+                    <p>
+                        Tenho interesse genuíno em entender como os sistemas funcionam por baixo dos panos.
+                        Por isso, priorizo construir uma base técnica sólida e consolidar cada conceito na prática, escrevendo código limpo e bem estruturado.
+                    </p>
+
+                    <div class="metricas-github escondido">
+                        <div class="metricas-item">
+                            <p class="metricas-valor" id="totalRepositorios">000+</p>
+                            <p class="metricas-label">Repositórios</p>
+                        </div>
+                
+                        <div class="metricas-item">
+                            <p class="metricas-valor" id="totalCommits">000+</p>
+                            <p class="metricas-label">Commits</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-roadmap">
+                    <div class="cabecalho-roadmap">
+                        <h3><span><img src="assets/icons/interface/square-chart.svg"></span> Roadmap de Estudos</h3>
+
+                        <!-- Aba Java inicia selecionada (.ativo); o JS lê o atributo data-trilha ao clicar para alternar o conteúdo de #listaRoadmap -->
+                        <div class="filtros-roadmap" role="tablist" aria-label="Selecionar tecnologia do roadmap">
+                            <button type="button" class="btn-trilha ativo" data-trilha="java" role="tab" aria-selected="true">Java</button>
+                            <button type="button" class="btn-trilha" data-trilha="javascript" role="tab" aria-selected="false">JavaScript</button>
+                            <button type="button" class="btn-trilha" data-trilha="css3" role="tab" aria-selected="false">CSS3</button>
+                            <button type="button" class="btn-trilha" data-trilha="html5" role="tab" aria-selected="false">HTML5</button>
+                        </div>
+                    </div>
+
+                    <!-- Container com rolagem interna preenchido dinamicamente pelo JS -->
+                    <div class="lista-roadmap" id="listaRoadmap"></div>
+                </article>
+            </div>
+
+            
+        </section>
+
+        <section class="projetos-recentes" id="projetos-recentes">
+            <div class="titulo-secao cabecalho-projetos">
+                <span>Em Destaque</span>
+                <h2>Meus Projetos</h2>
+            </div>
+
+            <!-- Container inicialmente vazio: o JS lê os 3 primeiros projetos (índices 0 a 2) da lista de dados e injeta os cards neste elemento -->
+            <div id="listaProjetosRecentes"></div>
+
+            <a href="projetos.html" class="mais-projetos">
+                Ver mais projetos 
+            </a>
+        </section>
+
+        <section class="contato" id="contato">
+            <div class="card-contato">
+                <div class="cabecalho-contato">
+                    <img src="assets/icons/interface/mail.svg" alt="">
+                    <h2>Contato</h2>
+                </div>
+
+                <div class="conteudo-contato">
+                    <form action="" method="post">
+
+                         <div class="aviso-contato">
+                            <p class="aviso-titulo"><strong>Formulário em desenvolvimento</strong></p>
+                            <p>Aguardando back-end em Java.</p>
+                            <p>Para falar comigo agora, use o e-mail direto abaixo ou ao lado.</p>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="nome">Seu nome:</label>
+                            <input
+                                type="text"
+                                name="nome"
+                                id="nome"
+                                placeholder="Coloque seu nome aqui"
+                                required
+                                disabled
+                            >
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="email">Seu email:</label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                placeholder="Coloque seu email aqui"
+                                required
+                                disabled
+                            >
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="mensagem">Sua mensagem:</label>
+                            <textarea name="mensagem" id="mensagem" placeholder="Coloque sua mensagem aqui" required rows="5" disabled></textarea>
+                        </div>
+
+                        <button type="submit" disabled>
+                            Enviar mensagem
+                        </button>
+                    </form>
+
+                    <div class="info-direta">
+                        <a href="mailto:jtinoco.morais@gmail.com" class="item-contato">
+                            <img src="assets/icons/interface/mail.svg" alt="">
+                            <span>jtinoco.morais@gmail.com</span>
+                        </a>
+
+                        <div class="item-contato">
+                            <span>Maricá, RJ - Brasil</span>
+                        </div>
+
+                        <div class="redes-contato">
+                            <a href="https://github.com/tinocojoao?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <img src="assets/icons/redes/github.svg" alt="">
+                            </a>
+
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                <img src="assets/icons/redes/instagram.svg" alt="">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#home" class="logo-footer">JoãoTinoco</a>
+
+        <nav class="links-footer" aria-label="Links rápidos">
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#sobre-mim">Sobre</a>
+            <a href="#projetos-recentes">Projetos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <p>© 2026 João Tinoco. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

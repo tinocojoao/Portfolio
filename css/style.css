@@ -1,0 +1,1307 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   1. RESET, VARIÁVEIS E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+:root{
+    --cor-principal: #0E1C36;
+    --cor-principal-escura: #091224;
+    --texto: #ffffff;
+    --cor-destaque: #0EAD69;
+    --cor-secundaria: #7D84B2;
+    --cor-secundaria-transparencia: #7d84b275;
+
+    /* Transparências da paleta */
+    --cor-destaque-minima: #0EAD6914;
+    --cor-destaque-suave: #0EAD6926;   /* 0.15 — junta 0.12, 0.14, 0.15 e 0.18 */
+    --cor-destaque-media: #0EAD6959;   /* 0.35 — borda */
+    --cor-destaque-forte: #0EAD6985;   /* 0.52 — junta 0.50 e 0.55 */
+    --cor-secundaria-suave: #7D84B226; /* 0.15 — a única lavanda */
+
+
+    --fonte-principal: 'Google Sans Flex', sans-serif;
+    --fonte-destaque: 'Inter', sans-serif;
+}
+
+body{
+    font-family: var(--fonte-principal);
+    line-height: 1.5em;
+    background-color: var(--cor-principal);
+    color: var(--texto);
+}
+
+html{
+    scroll-behavior: smooth; /* Rolagem suave em âncoras (desativada se o SO tiver animações reduzidas) */
+}
+
+section{
+    scroll-margin-top: 4.5rem; 
+}
+
+/* ==========================================================================
+   2. HEADER E NAVEGAÇÃO MOBILE
+   ========================================================================== */
+
+header{ 
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    min-height: 3.75rem;
+    padding: 0.75rem 1.5rem;
+
+    background-color: var(--cor-principal);
+    box-shadow: 1px 1px var(--cor-secundaria);
+}
+
+header a.logo{
+    font-family: var(--fonte-destaque);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    color: var(--texto);
+}
+
+header button{
+    display: flex;
+    border: none;
+    background-color: transparent;
+}
+
+header nav{
+    display: none; 
+    flex-direction: column;
+    gap: 1.25rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    padding: 1.5rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--cor-secundaria-transparencia);
+
+    background-color: var(--cor-principal);
+}
+
+header nav a{
+    text-decoration: none;
+    font-size: 1rem;
+    color: var(--cor-secundaria);
+}
+
+/* ==========================================================================
+   3. SEÇÃO: HOME (HERO E ESTATÍSTICAS)
+   ========================================================================== */
+
+section.home{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+
+    min-height: calc(100vh - 4.5rem);
+    padding: 2.5rem 1.5rem 2rem;
+    overflow: hidden; 
+
+    background: 
+        radial-gradient(circle at 50% 45%, var(--cor-destaque-suave) 0%, transparent 65%),  
+        linear-gradient(to bottom, var(--cor-principal) 65%, var(--cor-principal-escura) 100%);
+}
+
+section.home > *:not(.fundo-animado) { /* Mantém todo o conteúdo da Home acima da camada do fundo animado */
+    position: relative;
+    z-index: 1;
+}
+
+.home div.hero-texto{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3.5rem;
+
+    text-align: center;
+}
+
+.home h1.cargo{
+    max-width: 11ch;
+    margin-bottom: -0.75rem;
+
+    font-family: var(--fonte-destaque);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-align: center;
+
+    color: var(--texto);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+p#introducao{
+    max-width: 31ch;
+    margin-top: 0.25rem;
+
+    font-family: var(--fonte-principal);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.65;
+    text-align: center;
+
+    color: var(--texto); 
+    opacity: 0.8;
+}
+
+div.acoes{  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+div.acoes a{  
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 0.5rem 1.2rem;
+    border: 1.5px solid var(--cor-destaque);
+    border-radius: 0.5rem;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    color: var(--cor-destaque);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+div.acoes > a#acaoProjeto{
+    gap: 0.8rem;
+    padding: 0.5rem 1.8rem;
+    border: 1.5px solid var(--cor-destaque);
+
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+div.acoes > a#acaoProjeto:hover{
+    box-shadow: 0 8px 24px var(--cor-destaque-forte);
+    filter: brightness(1.08);
+    transform: translateY(-3px); 
+}
+
+div.acoes > a#acaoContato{
+    font-family: var(--fonte-destaque);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background-color: var(--cor-principal);
+}
+
+div.acoes > a#acaoContato:hover{
+    background-color: var(--cor-destaque-suave);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    transform: translateY(-3px);
+}
+
+div.estatisticas{ 
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+article.card{ 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 8rem;
+    height: 8.5rem;
+    padding: 1rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 12px;
+
+    background-color: var(--cor-principal);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+article.card img{ 
+    width: 2rem;
+    height: 2rem;
+    margin-left: -0.2rem; /* Compensa o respiro transparente nativo do SVG para alinhar com o texto */
+}
+
+div.legenda{
+    font-size: 0.8rem;
+    line-height: 1.3;
+}
+
+div.legenda p.quantidade{
+    margin-bottom: 0.25rem; 
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+/* ==========================================================================
+   4. FUNDO ANIMADO (HOME)
+   ========================================================================== */
+
+.fundo-animado {
+    display: flex;
+    justify-content: space-around;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    padding: 0 0.75rem;
+
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 80%, transparent 100%); /* Garante a compatibilidade do fade-out no Safari e iOS */
+    pointer-events: none;
+    user-select: none;
+}
+
+.coluna-codigo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    height: 100%;
+    padding: 1rem 0;
+}
+
+.item-codigo {   
+    font-family: 'Courier New', monospace; /* Fonte monoespaçada nativa do sistema, fora das variáveis do :root */
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    color: var(--cor-secundaria);
+    opacity: 0.12;
+    animation: pulsoVertical 6s infinite ease-in-out;
+}
+
+.item-codigo img {
+    display: block;  
+    width: 1rem;
+    height: 1rem;
+    filter: grayscale(100%);
+}
+
+@keyframes pulsoVertical {
+    0%, 100% {
+        color: var(--cor-secundaria);
+        opacity: 0.1;
+        transform: scale(1);
+    }
+    20% {
+        color: var(--cor-destaque);
+        text-shadow: 0 0 10px rgba(14, 173, 105, 0.7);
+        opacity: 0.65;
+        transform: scale(1.12);
+    }
+    45% {
+        color: var(--cor-secundaria);
+        text-shadow: none;
+        opacity: 0.12;
+        transform: scale(1);
+    }
+}
+
+ /* ==========================================================================
+   5. SEÇÃO: SKILLS (STACK E FERRAMENTAS)
+   ========================================================================== */
+
+section.tecnologias{ 
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+
+    padding: 1.75rem 0 1.25rem;
+    border-top: 1px solid var(--cor-secundaria-transparencia);
+    border-bottom: 1px solid var(--cor-secundaria-transparencia);
+
+    background-color: var(--cor-principal-escura);
+}
+
+p.subtitulo-tecnologias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    color: var(--cor-destaque);
+}
+
+ul.lista-tecnologias{
+    display: flex; 
+    gap: 0.75rem;
+
+    width: max-content;
+    padding-right: 0.75rem;
+
+    list-style: none;
+    
+    animation: carrossel-infinito 8s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   5.1. ANIMAÇÃO CARROSSEL MOBILE
+   -------------------------------------------------------------------------- */
+
+div.carrossel-tecnologias {
+    width: 100%;
+    padding: 0.25rem 0;
+    overflow: hidden;
+
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+div.carrossel-tecnologias:hover ul.lista-tecnologias,
+div.carrossel-tecnologias:active ul.lista-tecnologias {
+    animation-play-state: paused;
+}
+
+@keyframes carrossel-infinito {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+li.card-tecnologia{ 
+    display: inline-flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 10px;
+
+    background-color: var(--cor-principal);
+}
+
+li.card-tecnologia img{
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+}
+
+li.card-tecnologia span{ 
+    font-family: var(--fonte-destaque);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+/* ==========================================================================
+   6. SEÇÃO: SOBRE MIM E MÉTRICAS DO GITHUB
+   ========================================================================== */
+
+section.sobre-mim { 
+    padding: 3.5rem 1.5rem;
+    background: 
+        radial-gradient(circle at 50% 55%, var(--cor-destaque-minima) 0%, transparent 65%), 
+        linear-gradient(to bottom, var(--cor-principal-escura) 0%, var(--cor-principal-escura) 10%, var(--cor-principal) 42%);
+}
+
+div.titulo-secao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+
+    margin-bottom: 2.25rem;
+}
+
+div.titulo-secao span {
+    font-family: var(--fonte-destaque);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: var(--cor-destaque);
+}
+
+section.sobre-mim h2 { 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+
+    margin-bottom: 0rem;
+
+    font-family: var(--fonte-destaque);
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+section.sobre-mim h2::before,
+section.sobre-mim h2::after {
+    content: "";
+
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 999px;
+
+    background-color: var(--cor-destaque);
+}
+
+div.container-sobre {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+}
+
+section.sobre-mim article { 
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+
+    width: 100%;
+    padding: 1.75rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 12px;
+
+    background-color: var(--cor-principal-escura);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+section.sobre-mim article h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    font-family: var(--fonte-destaque);
+    font-size: 1.25rem;
+    font-weight: 700;
+
+    color: var(--texto);
+}
+
+section.sobre-mim article h3 span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.45rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 8px;
+
+    background-color: var(--cor-principal);
+}
+
+section.sobre-mim article h3 span img {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+section.sobre-mim article > p { 
+    line-height: 1.7rem;
+    color: var(--texto);
+    opacity: 0.85;
+}
+
+div.metricas-github { 
+    display: flex;
+    gap: 1.25rem;
+}
+
+div.metricas-item { 
+    flex: 1;
+
+    padding: 1.15rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 12px;
+
+    background-color: var(--cor-principal);
+}
+
+.metricas-valor { 
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-destaque);
+}
+
+.metricas-label { 
+    font-size: 0.8rem;
+    color: var(--cor-secundaria);
+}
+
+/* --------------------------------------------------------------------------
+   6.1. CARD DE ROADMAP
+   -------------------------------------------------------------------------- */
+
+article.card-roadmap {
+    gap: 1.25rem;
+}
+
+div.cabecalho-roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+div.filtros-roadmap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+}
+
+button.btn-trilha {
+    padding: 0.5rem 0.25rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 8px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    background-color: var(--cor-principal);
+    color: var(--cor-secundaria);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button.btn-trilha:hover {
+    color: var(--texto);
+    border-color: var(--cor-secundaria);
+}
+
+button.btn-trilha.ativo {
+    border-color: var(--cor-destaque);
+    background-color: var(--cor-destaque-suave);
+    color: var(--cor-destaque);
+}
+
+div.lista-roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    position: relative;
+
+    max-height: 22rem;
+    padding-block: 1.25rem;
+    padding-left: 1.6rem;
+    padding-right: 0.75rem;
+    overflow-y: auto;
+    
+    scroll-behavior: smooth;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+
+div.etapa-roadmap::after { 
+    content: "";
+
+    position: absolute;
+    top: 1.75rem;
+    bottom: -2.2rem; 
+    left: -0.9rem;
+
+    width: 2px;
+
+    background-color: var(--cor-secundaria-transparencia);
+}
+
+div.etapa-roadmap:last-child::after { 
+    display: none;
+}
+
+
+div.lista-roadmap::-webkit-scrollbar {
+    width: 4px;
+}
+
+div.lista-roadmap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+div.lista-roadmap::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: var(--cor-secundaria-transparencia);
+}
+
+div.etapa-roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    position: relative;
+
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 10px;
+
+    background-color: var(--cor-principal);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+div.etapa-roadmap::before { /* Marcador circular posicionado sobre a linha vertical */
+    content: "";
+
+    position: absolute;
+    top: 1.1rem;
+    left: -1.22rem;
+
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 2px solid var(--cor-secundaria);
+    border-radius: 50%;
+
+    background-color: var(--cor-principal-escura);
+}
+
+span.tag-status {
+    align-self: flex-start;
+
+
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+
+    background-color: var(--cor-secundaria-suave);
+    color: var(--cor-secundaria);
+}
+
+div.etapa-roadmap h4 {
+    font-family: var(--fonte-destaque);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+div.etapa-roadmap p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--cor-secundaria);
+}
+
+div.etapa-roadmap.superado {
+    opacity: 0.72;
+}
+
+div.etapa-roadmap.superado::before { /* Preenche o marcador das etapas já concluídas */
+    background-color: var(--cor-secundaria);
+}
+
+div.etapa-roadmap.superado h4 {
+    text-decoration: line-through;
+    color: var(--cor-secundaria);
+}
+
+div.etapa-roadmap.atual {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 14px rgba(14, 173, 105, 0.18);
+}
+
+div.etapa-roadmap.atual::before {
+    border-color: var(--cor-destaque);
+    background-color: var(--cor-destaque);
+    box-shadow: 0 0 8px var(--cor-destaque);
+}
+
+div.etapa-roadmap.atual span.tag-status {
+    background-color: var(--cor-destaque-suave);
+    color: var(--cor-destaque);
+}
+
+div.etapa-roadmap.proximo {
+    border-style: dashed;
+    opacity: 0.55;
+}
+
+/* ==========================================================================
+   7. SEÇÃO: PROJETOS (HOME E CATÁLOGO)
+   ========================================================================== */
+
+section.projetos-recentes{ 
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    padding: 4rem 1.5rem;
+    border-top: 1px solid var(--cor-secundaria-transparencia);
+
+        background: 
+        radial-gradient(circle at 50% 35%, var(--cor-destaque-minima) 0%, transparent 50%),
+        linear-gradient(to bottom, var(--cor-principal-escura) 0%, var(--cor-principal) 100%);
+
+}
+
+#listaProjetosRecentes { /* Container dinâmico onde o JavaScript injeta e organiza os 3 cards de projetos recentes */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+div.cabecalho-projetos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+
+    margin-bottom: 1.5rem;
+
+    text-align: center;
+}
+
+div.cabecalho-projetos h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+
+    font-family: var(--fonte-destaque);
+    font-size: 1.6rem;
+    font-weight: 700;
+    
+}
+
+div.cabecalho-projetos h2::before,
+div.cabecalho-projetos h2::after {
+    content: "";
+
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 999px;
+
+    background-color: var(--cor-destaque);
+}
+
+
+article.projeto{  
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 12px;
+    overflow: hidden;
+
+    background-color: var(--cor-principal-escura);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+article.projeto img{ 
+    display: block;
+
+    width: 100%;
+    height: 11rem;
+    object-fit: cover;
+    object-position: top center;
+    border-bottom: 1px solid var(--cor-secundaria-transparencia);
+
+    background-color: var(--cor-principal);
+}
+
+div.conteudo-projeto{ 
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+div.conteudo-projeto h3 {
+    font-family: var(--fonte-destaque);
+    font-size: 1.25rem;
+    color: var(--texto);
+}
+
+div.conteudo-projeto p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--texto);
+    opacity: 0.85;
+}
+
+div.tecnologias-utilizadas{ 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tecnologias-utilizadas span{ 
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--cor-destaque-media);
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    background-color: var(--cor-destaque-suave);
+    color: var(--cor-destaque);
+}
+
+div.links-projeto{ 
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+div.links-projeto a{ 
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 8px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    background-color: var(--cor-principal);
+    color: var(--texto);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+div.links-projeto a:hover {
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
+}
+
+section.projetos-recentes > a.mais-projetos{ 
+    align-self: center;
+
+    padding: 0.8rem 1.75rem;
+    border-radius: 8px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   7.1. PÁGINA DE PROJETOS (CATÁLOGO)
+   -------------------------------------------------------------------------- */
+
+section.pagina-projetos div.cabecalho-projetos {
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+section.pagina-projetos div.cabecalho-projetos span {
+    font-family: var(--fonte-destaque);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    color: var(--cor-destaque);
+}
+
+section.pagina-projetos div.cabecalho-projetos h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+
+    font-family: var(--fonte-destaque);
+    font-size: 1.8rem;
+    font-weight: 700;
+
+    color: var(--texto);
+}
+
+section.pagina-projetos div.cabecalho-projetos h1::before,
+section.pagina-projetos div.cabecalho-projetos h1::after {
+    content: "";
+
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 999px;
+
+    background-color: var(--cor-destaque);
+}
+
+section.pagina-projetos div.cabecalho-projetos p {
+    max-width: 34ch;
+    margin-top: 1rem;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    color: var(--texto);
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   8. SEÇÃO: CONTATO
+   ========================================================================== */
+
+section.contato { 
+    padding: 4rem 1.5rem;
+    border-top: 1px solid var(--cor-secundaria-transparencia);
+
+    background: 
+        radial-gradient(circle at 50% 55%, var(--cor-destaque-minima) 0%, var(--cor-principal) 65%),
+        linear-gradient(to bottom, var(--cor-principal) 65%, var(--cor-principal-escura) 100%);
+}
+
+.card-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 1.75rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 12px;
+
+    background-color: var(--cor-principal-escura);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cabecalho-contato {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cabecalho-contato img {
+    width: 2.15rem;
+    height: 2.15rem;
+    padding: 0.45rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 8px;
+
+    background-color: var(--cor-principal);
+}
+
+.card-contato h2 {
+    font-family: var(--fonte-destaque);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+/* === [INÍCIO] Aviso temporário de contato (Fase 1) === */
+.aviso-contato {
+    background-color: rgba(125, 132, 178, 0.1); /* #7D84B2 translúcido - não está no root */
+    border: 1px solid var(--cor-secundaria);
+    border-left: 4px solid var(--cor-destaque);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.aviso-contato p + p {
+    margin-top: 0.25rem;
+}
+
+.aviso-contato strong {
+    color: var(--cor-destaque);
+}
+
+.conteudo-contato form input:disabled,
+.conteudo-contato form textarea:disabled,
+.conteudo-contato form button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+/* === [FIM] Aviso temporário de contato (Fase 1) === */
+
+.conteudo-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.card-contato form { 
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.campo-form { 
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.campo-form label { 
+    font-family: var(--fonte-destaque);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.campo-form input,
+.campo-form textarea { 
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--cor-secundaria-transparencia);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    background-color: var(--cor-principal);
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.campo-form textarea { 
+    resize: vertical;
+}
+
+.campo-form input::placeholder,
+.campo-form textarea::placeholder {
+    color: var(--cor-secundaria);
+}
+
+.campo-form input:focus,
+.campo-form textarea:focus { 
+    border-color: var(--cor-destaque);
+}
+
+.card-contato button[type="submit"] {
+    align-self: center;
+
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.9rem;
+    font-weight: 700;
+    
+
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+.info-direta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cor-secundaria-transparencia);
+}
+
+.item-contato {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    color: var(--texto);
+    transition: color 0.2s ease;
+}
+
+a.item-contato:hover {
+    color: var(--cor-destaque);
+}
+
+div.item-contato {
+    font-size: 0.85rem;
+    color: var(--cor-secundaria);
+}
+
+.item-contato img {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.redes-contato {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.35rem;
+
+    margin-top: 0.4rem;
+}
+
+.redes-contato a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0.85;
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.redes-contato a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.redes-contato img {
+    width: 1.65rem;
+    height: 1.65rem;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+
+footer { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.35rem;
+
+    padding: 2.75rem 1.5rem;
+    border-top: 1px solid var(--cor-secundaria-transparencia);
+
+    text-align: center;
+
+    background-color: var(--cor-principal-escura);
+}
+
+footer a.logo-footer {
+    font-family: var(--fonte-destaque);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    color: var(--texto);
+}
+
+nav.links-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem 1.35rem;
+}
+
+nav.links-footer a {
+    font-family: var(--fonte-destaque);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    color: var(--cor-secundaria);
+    transition: color 0.2s ease;
+}
+
+nav.links-footer a:hover {
+    color: var(--texto);
+}
+
+footer p {
+    font-size: 0.78rem;
+    color: var(--cor-secundaria);
+}
+
+/* ==========================================================================
+   10. ANIMAÇÕES DE SCROLL E ENTRADA (CASCATA)
+   ========================================================================== */
+
+@keyframes surgirCascata {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estado inicial: invisível só enquanto não tiver .animar-home */
+section.home:not(.animar-home) .cargo,
+section.home:not(.animar-home) #introducao,
+section.home:not(.animar-home) .acoes a,
+section.home:not(.animar-home) .estatisticas .card {
+    opacity: 0;
+}
+
+/* Quando o IntersectionObserver adicionar .animar-home, roda a cascata */
+section.home.animar-home .cargo {
+    animation: surgirCascata 0.75s ease-out 0.05s backwards;
+}
+
+section.home.animar-home #introducao {
+    animation: surgirCascata 0.75s ease-out 0.18s backwards;
+}
+
+section.home.animar-home .acoes a:first-child {
+    animation: surgirCascata 0.75s ease-out 0.30s backwards;
+}
+
+section.home.animar-home .acoes a:last-child {
+    animation: surgirCascata 0.75s ease-out 0.42s backwards;
+}
+
+section.home.animar-home .estatisticas .card:first-child {
+    animation: surgirCascata 0.75s ease-out 0.55s backwards;
+}
+
+section.home.animar-home .estatisticas .card:last-child {
+    animation: surgirCascata 0.75s ease-out 0.65s backwards;
+}
+
+/* Estado inicial e transição de entrada ativada pelo IntersectionObserver via classe .visivel */
+.escondido{
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease-out, transform 0.6s ease;
+}
+
+.visivel{
+    opacity: 1;
+    transform: translateY(0);
+}

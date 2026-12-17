@@ -1,0 +1,760 @@
+@media (min-width: 451px) {
+    
+    /* ==========================================================================
+       DESLIGA O CARROSSEL DE SKILLS (451px+)
+       ========================================================================== */
+ 
+    div.carrossel-tecnologias {
+        overflow: visible;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    ul.lista-tecnologias {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        padding: 0.25rem 1.25rem;
+        transform: none;
+        animation: none;
+    }
+
+    li.card-tecnologia.duplicado {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 768px) {
+
+    /* ==========================================================================
+       1. SEÇÃO: HEADER E NAVEGAÇÃO (TABLET)
+       ========================================================================== */
+
+    header {
+        padding-inline: 2.5rem;
+    }
+
+    header button {
+        display: none;
+    }
+
+    header a.logo {
+        font-size: 1.4rem;
+    }
+
+    header nav {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+        gap: 2.25rem;
+        position: static;
+
+        width: auto;
+        padding: 0;
+        border-bottom: none;
+
+        background-color: transparent;
+    }
+
+    header nav a {
+        font-size: 1rem;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+    }
+
+    header nav a:hover {
+        color: var(--texto);
+    }
+
+    /* ==========================================================================
+       2. SEÇÃO: HOME (TABLET)
+       ========================================================================== */
+
+    .home h1.cargo {
+        font-size: 2.5rem;
+    }
+
+    p#introducao {
+        max-width: 39ch;
+        font-size: 1.15rem;
+        line-height: 1.7;
+    }
+
+    div.acoes {
+        flex-direction: row;
+        gap: 1.5rem;
+        margin-top: 0.9rem;
+    }
+
+    section.home div.acoes a:first-child {
+        min-width: 10.25rem; 
+        height: 2.75rem;    
+        padding: 0 1.65rem;
+        font-size: 1rem;
+    }
+
+    section.home div.acoes a:last-child {
+        height: 2.75rem;    
+        padding: 0 1.2rem;
+        font-size: 0.92rem;
+    }
+
+    div.estatisticas {
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    article.card {
+        width: 8.75rem;
+        height: 9.25rem;
+        padding: 1.25rem;
+    }
+
+    article.card img {
+        width: 2.15rem;
+        height: 2.15rem;
+    }
+
+    div.legenda p.quantidade {
+        font-size: 1.4rem;
+    }
+
+    div.legenda {
+        font-size: 0.85rem;
+    }
+    
+    /* ==========================================================================
+       3. SEÇÃO: SKILLS (TABLET)
+       ========================================================================== */
+
+    p.subtitulo-tecnologias {
+        font-size: 0.9rem;
+    }
+
+    ul.lista-tecnologias {
+        gap: 1.15rem;
+        mask-image: none; 
+    }
+
+    li.card-tecnologia {
+        padding: 0.7rem 1.2rem;
+    }
+
+    li.card-tecnologia span {
+        font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       4. SEÇÃO: SOBRE MIM E ROADMAP (TABLET)
+       ========================================================================== */
+
+    div.titulo-secao span {
+        font-size: 0.9rem;
+    }
+
+    section.sobre-mim h2 {
+        gap: 1.15rem;
+        font-size: 1.9rem;
+    }
+
+    section.sobre-mim h2::before,
+    section.sobre-mim h2::after {
+        width: 2.25rem;
+    }
+
+    section.sobre-mim article h3 {
+        font-size: 1.45rem;
+    }
+
+    section.sobre-mim article > p {
+        font-size: 1.1rem;
+        line-height: 1.75;
+    }
+
+    .metricas-label {
+        font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       5. SEÇÃO: PROJETOS (TABLET)
+       ========================================================================== */
+    div.cabecalho-projetos h2 {
+        gap: 1.15rem;
+        font-size: 1.9rem;
+    }
+
+    div.cabecalho-projetos h2::before,
+    div.cabecalho-projetos h2::after {
+        width: 2.25rem;
+    }
+
+    div.cabecalho-projetos p {
+        max-width: 36ch;
+        font-size: 1.05rem;
+        line-height: 1.65;
+    }
+
+    div.conteudo-projeto h3 {
+        font-size: 1.45rem;
+    }
+
+    div.conteudo-projeto p {
+        font-size: 1.1rem;
+        line-height: 1.75;
+    }
+
+    div.tecnologias-utilizadas span {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    div.links-projeto a {
+        padding: 0.65rem 1.35rem;
+        font-size: 0.95rem;
+    }
+
+    article.projeto img {
+        height: 13.5rem;
+    }
+
+    a.mais-projetos {
+        margin-top: 2rem;
+        padding: 1.05rem 2.5rem;
+        font-size: 1.1rem;
+    }
+
+   #listaProjetosRecentes {
+        gap: 3.5rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       5.1. PÁGINA DE PROJETOS (CATÁLOGO TABLET)
+       -------------------------------------------------------------------------- */
+
+    section.pagina-projetos div.cabecalho-projetos {
+        gap: 0.65rem;
+        margin-bottom: 2.5rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos span {
+        font-size: 0.85rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos h1 {
+        gap: 1rem;
+        font-size: 2.2rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos h1::before,
+    section.pagina-projetos div.cabecalho-projetos h1::after {
+        width: 2.25rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos p {
+        max-width: 44ch;
+        margin-top: 1.15rem;
+        font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       6. SEÇÃO: CONTATO (TABLET)
+       ========================================================================== */
+    div.cabecalho-contato {
+        gap: 1rem;
+    }
+
+    div.cabecalho-contato img {
+        width: 2.65rem;
+        height: 2.65rem;
+        padding: 0.55rem;
+    }
+
+    div.cabecalho-contato h2 {
+        font-size: 1.75rem;
+    }
+
+    div.campo-form label {
+        font-size: 1rem;
+    }
+
+    div.campo-form input,
+    div.campo-form textarea {
+        padding: 0.95rem 1.15rem;
+        font-size: 1rem;
+    }
+
+    section.contato button[type="submit"] {
+        padding: 0.95rem 1.75rem;
+        font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       7. FOOTER (TABLET)
+       ========================================================================== */
+
+    footer {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        row-gap: 2rem;
+
+        padding: 2.5rem 2.5rem;
+    }
+
+    footer a.logo-footer {
+        font-size: 1.25rem;
+    }
+
+    footer nav.links-footer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    footer nav.links-footer a {
+        font-size: 0.95rem;
+        color: var(--texto);
+    }
+
+    footer p {
+        width: 100%;
+
+        font-size: 0.88rem;
+        text-align: center;
+    }
+
+}
+
+@media screen and (min-width: 1024px) {
+
+    /* ==========================================================================
+       1. SEÇÃO: HEADER E NAVEGAÇÃO (DESKTOP)
+       ========================================================================== */
+
+    header {
+        justify-content: center;
+        gap: clamp(12rem, 26vw, 28rem);
+        min-height: 4.5rem;
+        padding-block: 1rem;
+    }
+
+    header a.logo {
+        font-size: 1.65rem;
+    }
+
+    header nav {
+        gap: 2.75rem;
+    }
+
+    header nav a {
+        font-size: 1.08rem;
+    }
+
+    /* ==========================================================================
+       2. SEÇÃO: HOME (DESKTOP)
+       ========================================================================== */
+
+    .home h1.cargo {
+        max-width: 11ch;
+        font-size: 3.25rem;
+    }
+
+    p#introducao {
+        max-width: 44ch;
+        font-size: 1.3rem;
+        line-height: 1.75;
+    }
+
+    div.acoes {
+        gap: 1.75rem;
+        margin-top: 1.15rem;
+    }
+
+    section.home div.acoes a:first-child {
+        min-width: 11.75rem; 
+        height: 3.15rem;     
+        padding: 0 2rem;
+        font-size: 1.1rem;
+    }
+
+    section.home div.acoes a:last-child {
+        height: 3.15rem;     
+        padding: 0 1.5rem;
+        font-size: 1rem;
+    }
+
+    div.estatisticas {
+        gap: 3rem;
+        margin-top: 3.5rem;
+    }
+
+    article.card {
+        width: 10.25rem;
+        height: 10.75rem;
+        padding: 1.5rem;
+    }
+
+    article.card img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    div.legenda p.quantidade {
+        font-size: 1.65rem;
+    }
+
+    div.legenda {
+        max-width: 10ch;
+        font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       3. SEÇÃO: SKILLS (DESKTOP)
+       ========================================================================== */
+
+    section.tecnologias {
+        gap: 1.5rem;
+        padding: 2.25rem 0 1.75rem;
+    }
+
+    p.subtitulo-tecnologias {
+        font-size: 1rem;
+    }
+
+    ul.lista-tecnologias {
+        gap: 1.5rem;
+    }
+
+    li.card-tecnologia {
+        gap: 0.75rem;
+        padding: 0.85rem 1.5rem;
+    }
+
+    li.card-tecnologia img {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    li.card-tecnologia span {
+        font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       4. SEÇÃO: SOBRE MIM E ROADMAP (DESKTOP)
+       ========================================================================== */
+
+    section.sobre-mim {
+        padding: 5rem 3rem;
+    }
+
+    div.titulo-secao {
+        gap: 0.75rem;
+        margin-bottom: 5rem;
+    }
+
+    div.titulo-secao span {
+        font-size: 1rem;
+    }
+
+    section.sobre-mim h2 {
+        gap: 1.35rem;
+        font-size: 2.35rem;
+    }
+
+    section.sobre-mim h2::before,
+    section.sobre-mim h2::after {
+        width: 2.75rem;
+    }
+
+    div.container-sobre {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+        gap: 2.25rem;
+
+        max-width: 1080px;
+    }
+
+    section.sobre-mim article {
+        padding: 2.25rem;
+    }
+
+    div.metricas-github {
+        margin-block: auto;
+    }
+
+
+    div.lista-roadmap {
+        max-height: 24.5rem;
+    }
+
+    /* ==========================================================================
+       5. SEÇÃO: PROJETOS (DESKTOP)
+       ========================================================================== */
+    section.projetos-recentes {
+        gap: 1.75rem;
+        padding: 5rem 3rem;
+    }
+
+    div.cabecalho-projetos h2 {
+        gap: 1.25rem;
+        font-size: 2.35rem;
+    }
+
+    div.cabecalho-projetos h2::before,
+    div.cabecalho-projetos h2::after {
+        width: 2.75rem;
+    }
+
+    #listaProjetosRecentes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+
+        width: 100%;
+        max-width: 1080px;
+        margin-inline: auto;
+    }
+
+     /* [TEMPORÁRIO] Centraliza os cards enquanto houver menos de 3 projetos — remover ao atingir 3+ */
+    #listaProjetosRecentes:has(> :only-child) {
+        grid-template-columns: 1fr;
+        max-width: 344px;
+        margin-inline: auto;
+    }
+
+    
+    #listaProjetosRecentes:has(> :nth-child(2):last-child) {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 712px;
+        margin-inline: auto;
+    }
+     /* [/TEMPORÁRIO] */
+
+
+    article.projeto {
+        display: flex;
+        flex-direction: column;
+        
+        max-width: none;
+    }
+
+    article.projeto img {
+        height: 11.25rem;
+    }
+
+    div.conteudo-projeto {
+        flex: 1;
+        justify-content: space-between;
+        gap: 0.65rem;
+        padding: 1.15rem 1.25rem;
+    }
+
+    div.conteudo-projeto h3 {
+        font-size: 1.25rem;
+    }
+
+    div.conteudo-projeto p {
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+
+    div.tecnologias-utilizadas {
+        gap: 0.45rem;
+    }
+
+    div.tecnologias-utilizadas span {
+        padding: 0.28rem 0.7rem;
+        font-size: 0.78rem;
+    }
+
+    div.links-projeto {
+        gap: 0.65rem;
+        margin-top: 0.25rem;
+    }
+
+    div.links-projeto a {
+        padding: 0.45rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    section.projetos-recentes > a.mais-projetos {
+        margin-top: 0.5rem;
+        padding: 0.85rem 2.25rem;
+        font-size: 1rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       5.1. PÁGINA DE PROJETOS (CATALOGO DESKTOP)
+       -------------------------------------------------------------------------- */
+
+    section.pagina-projetos div.cabecalho-projetos {
+        gap: 0.75rem;
+        margin-bottom: 3rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos span {
+        font-size: 0.9rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos h1 {
+        gap: 1.25rem;
+        font-size: 2.6rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos h1::before,
+    section.pagina-projetos div.cabecalho-projetos h1::after {
+        width: 2.75rem;
+    }
+
+    section.pagina-projetos div.cabecalho-projetos p {
+        max-width: 52ch;
+        margin-top: 1.25rem;
+        font-size: 1.1rem;
+    }
+
+    section.pagina-projetos article.projeto {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+
+        width: 100%;
+        max-width: 980px;
+        margin-inline: auto;
+    }
+
+    section.pagina-projetos article.projeto img {
+        width: 42%;
+        height: auto;
+        min-height: 16rem;
+        border-bottom: none;
+        border-right: 1px solid var(--cor-secundaria-transparencia);
+        object-fit: cover;
+    }
+
+    section.pagina-projetos div.conteudo-projeto {
+        flex: 1;
+        justify-content: space-between;
+        padding: 2rem;
+    }
+
+    section.pagina-projetos div.conteudo-projeto h3 {
+        font-size: 1.65rem;
+    }
+
+    section.pagina-projetos div.conteudo-projeto p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       6. SEÇÃO: CONTATO (DESKTOP)
+       ========================================================================== */
+
+    section.contato {
+        padding: 5rem 3rem;
+    }
+
+    .card-contato {
+        gap: 2rem;
+        max-width: 920px;
+        padding: 2.5rem;
+    }
+
+    div.cabecalho-contato img {
+        width: 2.85rem;
+        height: 2.85rem;
+        padding: 0.6rem;
+    }
+
+    div.cabecalho-contato h2 {
+        font-size: 2rem;
+    }
+
+    .conteudo-contato {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 2.75rem;
+    }
+
+    .card-contato form {
+        flex: 1.35;
+    }
+
+    .info-direta {
+        flex: 1;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 1.15rem;
+        
+        padding-top: 0;
+        padding-left: 2.75rem;
+        border-top: none;
+        border-left: 1px solid var(--cor-secundaria-transparencia);
+    }
+
+    .item-contato {
+        font-size: 1.05rem;
+    }
+
+    div.item-contato {
+        font-size: 0.95rem;
+    }
+
+    .item-contato img {
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+
+    .redes-contato {
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .redes-contato img {
+        width: 1.85rem;
+        height: 1.85rem;
+    }
+
+    /* ==========================================================================
+       7. FOOTER (DESKTOP)
+       ========================================================================== */
+
+    footer {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        column-gap: clamp(12rem, 26vw, 28rem);
+        row-gap: 2.5rem;
+
+        padding: 3rem 1.5rem;
+    }
+
+    footer a.logo-footer {
+        font-size: 1.4rem;
+    }
+
+    footer nav.links-footer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    footer nav.links-footer a {
+        font-size: 1.05rem;
+    }
+
+    footer p {
+        width: 100%;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+}
+

@@ -1,0 +1,124 @@
+{
+    "java": [
+        {
+            "numero": "01",
+            "titulo": "Lógica & Fundamentos",
+            "descricao": "Tipagem estática, estruturas de controle, vetores e métodos.",
+            "status": "superado"
+        },
+        {
+            "numero": "02",
+            "titulo": "Interfaces Desktop & Eventos",
+            "descricao": "Java Swing, JavaFX e manipulação de eventos gráficos.",
+            "status": "superado"
+        },
+        {
+            "numero": "03",
+            "titulo": "Programação Orientada a Objetos (POO)",
+            "descricao": "Classes, encapsulamento, herança, polimorfismo e interfaces.",
+            "status": "atual"
+        },
+        {
+            "numero": "04",
+            "titulo": "Coleções, Exceções & Persistência",
+            "descricao": "Collections Framework, tratamento de erros, SQL e acesso a dados com JDBC.",
+            "status": "proximo"
+        },
+        {
+            "numero": "05",
+            "titulo": "Spring Boot & APIs REST",
+            "descricao": "Endpoints HTTP, injeção de dependências e JPA.",
+            "status": "proximo"
+        }
+    ],
+    "javascript": [
+        {
+            "numero": "01",
+            "titulo": "Lógica & Fundamentos ES6+",
+            "descricao": "Tipagem dinâmica, funções anônimas e arrow functions, arrays, objetos, escopo e tratamento de erros com try/catch e throw.",
+            "status": "superado"
+        },
+        {
+            "numero": "02",
+            "titulo": "DOM, Eventos & Armazenamento",
+            "descricao": "Manipulação dinâmica, listeners, JSON e localStorage.",
+            "status": "superado"
+        },
+        {
+            "numero": "03",
+            "titulo": "Assincronismo, APIs & Módulos",
+            "descricao": "Promises, async/await, Fetch API, módulos ES6 e métodos funcionais de array (map, filter, reduce).",
+            "status": "atual"
+        },
+        {
+            "numero": "04",
+            "titulo": "TypeScript",
+            "descricao": "Tipagem estática, interfaces, generics e segurança no front-end.",
+            "status": "proximo"
+        },
+        {
+            "numero": "05",
+            "titulo": "React & Angular",
+            "descricao": "Arquitetura de componentes, estado, roteamento e consumo de APIs nos dois frameworks.",
+            "status": "proximo"
+        }
+    ],
+    "css3": [
+        {
+            "numero": "01",
+            "titulo": "Fundamentos Visuais & Box Model",
+            "descricao": "Seletores, tipografia, variáveis :root, cores e especificidade.",
+            "status": "superado"
+        },
+        {
+            "numero": "02",
+            "titulo": "Layouts & Responsividade",
+            "descricao": "Flexbox, Grid Layout, unidades relativas e Mobile First.",
+            "status": "superado"
+        },
+        {
+            "numero": "03",
+            "titulo": "Animações & Micro-interações",
+            "descricao": "Keyframes, transitions, transforms e efeitos visuais avançados.",
+            "status": "atual"
+        },
+        {
+            "numero": "04",
+            "titulo": "Frameworks Utilitários",
+            "descricao": "Tailwind CSS, Bootstrap e estilização escalável.",
+            "status": "proximo"
+        },
+        {
+            "numero": "05",
+            "titulo": "Design Systems & Arquitetura CSS",
+            "descricao": "Padronização de tokens, reutilização e escalabilidade visual.",
+            "status": "proximo"
+        }
+    ],
+    "html5": [
+        {
+            "numero": "01",
+            "titulo": "Estrutura, Links & Mídia",
+            "descricao": "Estrutura base do documento, navegação, listas, tabelas e mídia.",
+            "status": "superado"
+        },
+        {
+            "numero": "02",
+            "titulo": "Semântica & Formulários",
+            "descricao": "Tags estruturais, validação nativa e organização semântica.",
+            "status": "superado"
+        },
+        {
+            "numero": "03",
+            "titulo": "Acessibilidade, SEO & Performance",
+            "descricao": "ARIA, labels vinculadas, metatags, Open Graph, imagens responsivas, Core Web Vitals e dados estruturados (JSON-LD).",
+            "status": "atual"
+        },
+        {
+            "numero": "04",
+            "titulo": "Web Components & PWA",
+            "descricao": "Custom Elements, Shadow DOM, templates, manifest e service workers.",
+            "status": "proximo"
+        }
+    ]
+}
